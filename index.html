@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <script>window.GamePixConfig = { lifecycle: 'manual' };</script>
 <script src="https://integration.gamepix.com/sdk/v3/gamepix.sdk.js"></script>
@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#1a120c">
-<title>Fuga dalle Rovine – Endless Runner 3D</title>
+<title>Fuga Dalle Rovine – Escape from the Ruins</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{width:100%;height:100%;overflow:hidden;background:#1a120c;overscroll-behavior:none;touch-action:none;-ms-touch-action:none;position:fixed;inset:0;-webkit-touch-callout:none}
@@ -150,7 +150,7 @@ h1 small{display:block;font-size:.38em;letter-spacing:8px;color:#f3c27a;margin-t
 <div class="hud" id="hud">
   <div class="stat"><div class="score" id="score">0</div><div class="sub" id="dist">0 m</div></div>
   <div class="mid">
-    <div class="stat lvl"><div class="ln" id="lvNum">LIVELLO 1/10</div><div class="nm" id="lvName">Tempio Dimenticato</div><div class="bar"><i id="lvBar"></i></div></div>
+    <div class="stat lvl"><div class="ln" id="lvNum">LEVEL 1/10</div><div class="nm" id="lvName">Forgotten Temple</div><div class="bar"><i id="lvBar"></i></div></div>
     <div class="hearts" id="hearts"></div>
   </div>
   <div class="right">
@@ -159,69 +159,69 @@ h1 small{display:block;font-size:.38em;letter-spacing:8px;color:#f3c27a;margin-t
   </div>
 </div>
 
-<div id="title"><div class="tn" id="tNum">LIVELLO 1</div><div class="tt" id="tName">Tempio Dimenticato</div><div class="line"></div><div class="ts" id="tSub"></div></div>
-<div id="skull" class="hide"><div class="sk">💀</div><div class="st">SEI MORTO</div></div>
+<div id="title"><div class="tn" id="tNum">LEVEL 1</div><div class="tt" id="tName">Forgotten Temple</div><div class="line"></div><div class="ts" id="tSub"></div></div>
+<div id="skull" class="hide"><div class="sk">💀</div><div class="st">YOU DIED</div></div>
 <div id="toast"><div class="a" id="toastA"></div><div class="b" id="toastB"></div></div>
 
 <div class="overlay" id="menu">
   <h1>FUGA<small>DALLE ROVINE</small></h1>
   <div id="menuRunner"></div>
-  <div class="tag">10 LIVELLI · 3 VITE</div>
-  <button class="btn pulse" id="startBtn">Corri!</button>
-  <button class="btn sec padToggle" style="margin-top:10px;font-size:13px;padding:9px 18px">🎮 Pulsanti a schermo: NO</button>
-  <div class="lvTitle">SCEGLI IL LIVELLO</div>
+  <div class="tag">10 LEVELS · 3 LIVES</div>
+  <button class="btn pulse" id="startBtn">Run!</button>
+  <button class="btn sec padToggle" style="margin-top:10px;font-size:13px;padding:9px 18px">🎮 On-screen buttons: OFF</button>
+  <div class="lvTitle">SELECT LEVEL</div>
   <div class="lvGrid" id="lvGrid"></div>
-  <div class="hint">Swipe ← → per cambiare corsia · ↑ salta · ↓ scivola<br>Tastiera: frecce / WASD / Spazio · P pausa</div>
+  <div class="hint">Swipe ← → to change lane · ↑ jump · ↓ slide<br>Keyboard: arrows / WASD / Space · P pause</div>
 </div>
 
 <div class="overlay hide" id="pause">
-  <div class="panel"><h2 style="color:#ffd98a">PAUSA</h2><div class="pbtns"><button class="btn" id="resumeBtn">Riprendi</button><button class="btn sec" id="toMenuBtn">Selezione livelli</button><button class="btn sec padToggle">🎮 Pulsanti a schermo: NO</button></div><p class="small">Tornando alla selezione perdi i progressi di questa partita.</p></div>
+  <div class="panel"><h2 style="color:#ffd98a">PAUSED</h2><div class="pbtns"><button class="btn" id="resumeBtn">Resume</button><button class="btn sec" id="toMenuBtn">Level select</button><button class="btn sec padToggle">🎮 On-screen buttons: OFF</button></div><p class="small">Going back to level select ends this run.</p></div>
 </div>
 
 <div class="overlay hide" id="over">
   <div class="panel go">
     <h2>💀 GAME OVER 💀</h2>
-    <p>Hai perso tutte e 3 le vite.</p>
+    <p>You lost all 3 lives.</p>
     <div class="rows">
-      <span>Punteggio finale</span><b id="oScore">0</b>
-      <span>Livello raggiunto</span><b id="oLevel">1</b>
-      <span>Monete</span><b id="oCoins">0</b>
-      <span>Distanza</span><b id="oDist">0 m</b>
+      <span>Final score</span><b id="oScore">0</b>
+      <span>Level reached</span><b id="oLevel">1</b>
+      <span>Coins</span><b id="oCoins">0</b>
+      <span>Distance</span><b id="oDist">0 m</b>
       <span>Record</span><b id="oBest">0</b>
     </div>
-    <div class="new" id="newBest">★ NUOVO RECORD! ★</div>
-    <button class="btn" id="restartBtn">Ricomincia</button>
+    <div class="new" id="newBest">★ NEW RECORD! ★</div>
+    <button class="btn" id="restartBtn">Play again</button>
   </div>
 </div>
 
 <div class="overlay hide" id="victory">
   <div class="panel win">
-    <h2>VITTORIA!</h2>
-    <p>Hai raggiunto il Cuore delle Rovine e sei fuggito da tutti i 10 livelli. L'avventura è completa!</p>
+    <h2>VICTORY!</h2>
+    <p>You reached the Heart of the Ruins and escaped all 10 levels. Your adventure is complete!</p>
     <div class="rows">
-      <span>Punteggio finale</span><b id="vScore">0</b>
-      <span>Monete raccolte</span><b id="vCoins">0</b>
-      <span>Distanza totale</span><b id="vDist">0 m</b>
-      <span>Tempo</span><b id="vTime">0:00</b>
-      <span>Vite rimaste</span><b id="vLives">3</b>
+      <span>Final score</span><b id="vScore">0</b>
+      <span>Coins collected</span><b id="vCoins">0</b>
+      <span>Total distance</span><b id="vDist">0 m</b>
+      <span>Time</span><b id="vTime">0:00</b>
+      <span>Lives left</span><b id="vLives">3</b>
       <span>Record</span><b id="vBest">0</b>
     </div>
-    <div class="new" id="vNewBest">★ NUOVO RECORD! ★</div>
-    <button class="btn" id="victoryBtn">Continua</button>
+    <div class="new" id="vNewBest">★ NEW RECORD! ★</div>
+    <button class="btn" id="victoryBtn">Continue</button>
   </div>
 </div>
 
 <div id="credits" class="hide">
-  <div class="by">SVILUPPATO DA</div>
+  <div class="by">DEVELOPED BY</div>
   <div class="logoWrap"><img id="logoImg" alt="RUSTENGINE"><div class="shine"></div></div>
   <div class="rule"></div>
-  <div class="thanks">GRAZIE PER AVER GIOCATO</div>
-  <button class="btn" id="creditsBtn">Ricomincia</button>
+  <div class="thanks">THANKS FOR PLAYING</div>
+  <button class="btn" id="creditsBtn">Play again</button>
 </div>
 
 <div id="pad"><button data-a="left">◀</button><div class="pmid"><button data-a="up">▲</button><button data-a="down">▼</button></div><button data-a="right">▶</button></div>
 <div id="fade"></div>
-<div id="loading"><div class="lt">FUGA DALLE ROVINE</div><div class="lb"><i id="loadBar"></i></div><div class="lp">CARICAMENTO…</div></div>
+<div id="loading"><div class="lt">FUGA DALLE ROVINE</div><div class="lb"><i id="loadBar"></i></div><div class="lp">LOADING…</div></div>
 
 <script src="three.min.js"></script>
 <script>
@@ -255,34 +255,34 @@ const qs = new URLSearchParams(location.search);
 // ---------- levels ----------
 // v0/v1: speed at start/end of level · gT: time between obstacle rows (s) · d: difficulty 0..1 · len: metres
 const LEVELS = [
- {name:'Tempio Dimenticato', sub:'Rovine antiche, statue e trappole', theme:'temple', len:1000, v:[14,16], gT:[2.3,2.05], d:[0,.14],
+ {name:'Forgotten Temple', sub:'Ancient ruins, statues and traps', theme:'temple', len:1000, v:[14,16], gT:[2.3,2.05], d:[0,.14],
   fog:0x5e4632, fN:22, fF:118, hemi:[0xffd9a8,0x3a2a1c,.75], sun:[0xffc98a,1.5], exp:.92, lamp:0, tint:0xf6eadb, parts:'dust',
   obs:[['barricade',3],['logbeam',3],['rubble',3],['statue',2],['spikes',2],['column',1.4,.05],['pit',1,.08]]},
- {name:'Giungla Maledetta', sub:'Radici, liane e tronchi rotolanti', theme:'jungle', len:1150, v:[16,18], gT:[2.05,1.85], d:[.14,.24],
+ {name:'Cursed Jungle', sub:'Roots, vines and rolling logs', theme:'jungle', len:1150, v:[16,18], gT:[2.05,1.85], d:[.14,.24],
   fog:0x34503a, fN:12, fF:92, hemi:[0xb8d8a0,0x1c2a14,.7], sun:[0xeaffc8,1.15], exp:.85, lamp:0, tint:0xe8f0d8, parts:'leaves',
   obs:[['fallenTree',3],['liana',3],['roots',2],['trunk',3],['rollLog',1.4],['water',1.4]]},
- {name:'Deserto delle Ossa', sub:'Sabbie mobili e tempeste di sabbia', theme:'desert', len:1300, v:[17.5,19.5], gT:[1.9,1.72], d:[.24,.34],
+ {name:'Desert of Bones', sub:'Quicksand and sandstorms', theme:'desert', len:1300, v:[17.5,19.5], gT:[1.9,1.72], d:[.24,.34],
   fog:0xb07e48, fN:8, fF:80, hemi:[0xffe2b0,0x7a5a30,.75], sun:[0xffd59a,1.35], exp:.72, lamp:0, tint:0xfff0dc, parts:'sand',
   obs:[['quicksand',2.4],['boulder',1.8],['bonearch',3],['sandRock',3],['ruinWall',3],['column',1]]},
- {name:'Città Perduta', sub:'Strade distrutte e auto abbandonate', theme:'city', len:1450, v:[19,21.5], gT:[1.72,1.58], d:[.34,.44],
+ {name:'Lost City', sub:'Ruined streets and abandoned cars', theme:'city', len:1450, v:[19,21.5], gT:[1.72,1.58], d:[.34,.44],
   fog:0x4a5058, fN:14, fF:100, hemi:[0xc8d4e0,0x2a2a30,.75], sun:[0xffd8b0,1.3], exp:.95, lamp:0, tint:0xece8e4, parts:'ash',
   obs:[['car',3.5],['jersey',3],['girder',2],['wallFall',2],['rubble',2],['pit',1.4]]},
- {name:'Miniere Oscure', sub:'Carrelli, binari e gallerie', theme:'mine', len:1600, v:[20.5,23], gT:[1.6,1.47], d:[.44,.54],
+ {name:'Dark Mines', sub:'Mine carts, rails and tunnels', theme:'mine', len:1600, v:[20.5,23], gT:[1.6,1.47], d:[.44,.54],
   fog:0x140d08, fN:6, fF:72, hemi:[0x8a6a50,0x100a06,.55], sun:[0xffb070,.55], exp:1.05, lamp:2.2, tint:0xffd8b0, parts:'mine',
   obs:[['cart',2.2],['cartStatic',2],['lowBeam',3],['oreRock',2.6],['rockDrop',2],['steamJet',1.6],['pit',1.2]]},
- {name:'Vulcano in Eruzione', sub:'Lava, geyser e rocce incandescenti', theme:'volcano', len:1750, v:[22,24.5], gT:[1.5,1.38], d:[.54,.62],
+ {name:'Erupting Volcano', sub:'Lava, geysers and burning rocks', theme:'volcano', len:1750, v:[22,24.5], gT:[1.5,1.38], d:[.54,.62],
   fog:0x3e1208, fN:12, fF:90, hemi:[0xff9a6a,0x200805,.7], sun:[0xff8a4a,1.3], exp:1.0, lamp:.8, tint:0xffd2b8, parts:'embers',
   obs:[['geyser',2.6],['lavaPit',2.6],['hotRock',2.6],['fireJet',1.8],['rockDrop',1.6],['boulder',1.4]]},
- {name:'Fortezza di Ghiaccio', sub:'Ghiaccio scivoloso e stalattiti', theme:'ice', len:1900, v:[23.5,26], gT:[1.42,1.3], d:[.62,.72], laneT:.24,
+ {name:'Ice Fortress', sub:'Slippery ice and stalactites', theme:'ice', len:1900, v:[23.5,26], gT:[1.42,1.3], d:[.62,.72], laneT:.24,
   fog:0x8fb0c8, fN:14, fF:92, hemi:[0xd8ecff,0x3a5068,.75], sun:[0xdff0ff,1.1], exp:.68, lamp:0, tint:0xe8f2ff, parts:'snow',
   obs:[['iceBarrier',3],['iceBlock',3],['stalactite',2.2],['icicles',2],['crevasse',2]]},
- {name:'Ponte della Morte', sub:'Assi mancanti e piattaforme instabili', theme:'bridge', len:2050, v:[25,27.5], gT:[1.36,1.25], d:[.72,.8],
+ {name:'Bridge of Death', sub:'Missing planks and crumbling platforms', theme:'bridge', len:2050, v:[25,27.5], gT:[1.36,1.25], d:[.72,.8],
   fog:0x353d4c, fN:14, fF:96, hemi:[0xb8c4dc,0x101420,.7], sun:[0xd8e0ff,1.2], exp:1.0, lamp:0, tint:0xe8eaf4, parts:'wind',
   obs:[['plankGap',3],['collapse',2.6],['chainBeam',3],['crate',2.4],['crateLow',2.4],['pit',1]]},
- {name:'Cittadella Infestata', sub:'Lame, saracinesche e fuoco', theme:'citadel', len:2200, v:[26.5,29], gT:[1.3,1.2], d:[.8,.9],
+ {name:'Haunted Citadel', sub:'Blades, portcullises and fire', theme:'citadel', len:2200, v:[26.5,29], gT:[1.3,1.2], d:[.8,.9],
   fog:0x221a30, fN:10, fF:86, hemi:[0xa894d0,0x0c0814,.65], sun:[0xc8b0ff,.9], exp:1.05, lamp:1.4, tint:0xe8e0f4, parts:'wisps',
   obs:[['portcullis',2],['blade',2.6],['fireColumn',2.4],['spikes',2],['wallFall',1.6],['barricade',2],['rubble',2]]},
- {name:'Il Cuore delle Rovine', sub:'La prova finale', theme:'heart', len:2350, v:[28,31], gT:[1.25,1.12], d:[.9,1],
+ {name:'Heart of the Ruins', sub:'The final trial', theme:'heart', len:2350, v:[28,31], gT:[1.25,1.12], d:[.9,1],
   fog:0xa87838, fN:18, fF:110, hemi:[0xfff0c8,0x4a3010,.7], sun:[0xffe0a0,1.3], exp:.78, lamp:.6, tint:0xfff4e0, parts:'gold',
   obs:[['crystalBlock',2.6],['runeBeam',2.6],['goldSpikes',2.2],['column',1.2],['boulder',1.2],['collapse',1.4],['blade',1.6],['fireJet',1.2],['geyser',1.4]]},
 ];
@@ -1545,7 +1545,7 @@ if(!window.PointerEvent){
 // ---- on-screen buttons (optional, toggled from menu / pause) ----
 let padOn = false; try{ padOn = localStorage.getItem('fugaRovinePad') === '1'; }catch(_){}
 const padEl = document.getElementById('pad');
-function setPad(on){ padOn = on; try{ localStorage.setItem('fugaRovinePad', on?'1':'0'); }catch(_){} document.querySelectorAll('.padToggle').forEach(b=>b.textContent = '🎮 Pulsanti a schermo: ' + (on ? 'SÌ' : 'NO')); updatePad(); }
+function setPad(on){ padOn = on; try{ localStorage.setItem('fugaRovinePad', on?'1':'0'); }catch(_){} document.querySelectorAll('.padToggle').forEach(b=>b.textContent = '🎮 On-screen buttons: ' + (on ? 'ON' : 'OFF')); updatePad(); }
 function updatePad(){ padEl.classList.toggle('on', padOn && (S.mode === 'play' || S.mode === 'trans')); }
 padEl.querySelectorAll('button').forEach(b=>{
   const fire = e=>{ e.preventDefault(); e.stopPropagation(); audioInit(); act(b.dataset.a); b.classList.add('hit'); setTimeout(()=>b.classList.remove('hit'), 120); };
@@ -1568,9 +1568,9 @@ window.addEventListener('keydown', e=>{
 function show(el){ el.classList.remove('hide'); } function hide(el){ el.classList.add('hide'); }
 function restartAnim(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 function updateHearts(pop){ heartEls.forEach((h,i)=>{ h.classList.toggle('lost', i >= S.lives); if(pop && i === S.lives) restartAnim(h, 'pop'); }); }
-function updateLevelHud(){ ui.lvNum.textContent = 'LIVELLO ' + (S.level+1) + '/10'; ui.lvName.textContent = LV().name; }
+function updateLevelHud(){ ui.lvNum.textContent = 'LEVEL ' + (S.level+1) + '/10'; ui.lvName.textContent = LV().name; }
 function titleCard(extra){
-  $('tNum').textContent = 'LIVELLO ' + (S.level+1); $('tName').textContent = LV().name;
+  $('tNum').textContent = 'LEVEL ' + (S.level+1); $('tName').textContent = LV().name;
   $('tSub').textContent = extra || LV().sub; restartAnim(ui.title, 'show');
 }
 function toast(a, b, bad){ $('toastA').textContent = a; $('toastB').textContent = b; ui.toast.classList.toggle('bad', !!bad); restartAnim(ui.toast, 'show'); }
@@ -1617,12 +1617,12 @@ function crash(kind){
 }
 function afterDeath(){
   if(S.lives <= 0){ gameOver(); return; }
-  toast('💀 VITA PERSA', S.lives === 1 ? 'ULTIMA VITA!' : 'VITE RIMASTE: ' + S.lives, true);
+  toast('💀 LIFE LOST', S.lives === 1 ? 'LAST LIFE!' : 'LIVES LEFT: ' + S.lives, true);
   later(1.1, ()=> fadeOut(()=>{
     const cp = S.cp; S.dist = cp.dist; S.coins = cp.coins; S.bonus = cp.bonus;
     beginLevel(cp.level, true);
     S.invuln = 2.2; S.mode = 'play'; fadeIn();
-    titleCard(cp.level === 0 ? 'Riparti dall\'inizio · Vite: ' + S.lives : 'Checkpoint · Vite: ' + S.lives);
+    titleCard(cp.level === 0 ? 'Back to the start · Lives: ' + S.lives : 'Checkpoint · Lives: ' + S.lives);
   }));
   S.mode = 'respawn';
 }
@@ -1630,12 +1630,12 @@ function completeLevel(){
   S.mode = 'trans'; sfx.level();
   S.bonus += 250*(S.level+1);
   if(S.level === LEVELS.length - 1){ victorySeq(); return; }
-  toast('LIVELLO ' + (S.level+1) + ' COMPLETATO', '✓ CHECKPOINT · +' + 250*(S.level+1));
+  toast('LEVEL ' + (S.level+1) + ' COMPLETE', '✓ CHECKPOINT · +' + 250*(S.level+1));
   if(gpReady) gp(g => g.happyMoment && g.happyMoment('level_complete'));
   later(1.5, ()=> fadeOut(()=> adBreak(()=>{ beginLevel(S.level + 1); S.mode = 'play'; S.invuln = 0; fadeIn(); titleCard(); last = performance.now(); })));
 }
 function victorySeq(){
-  toast('IL CUORE È TUO!', 'AVVENTURA COMPLETATA');
+  toast('THE HEART IS YOURS!', 'ADVENTURE COMPLETE');
   if(gpReady) gp(g => g.happyMoment && g.happyMoment('game_completed'));
   sfx.win();
   later(1.8, ()=> fadeOut(()=>{
@@ -1663,7 +1663,7 @@ function gameOver(){
   show(ui.over); ui.hud.classList.remove('on');
 }
 $('startBtn').onclick = ()=>start(0); $('restartBtn').onclick = ()=>{ audioInit(); adBreak(()=>{ start(0); last = performance.now(); }); };
-LEVELS.forEach((L,i)=>{ const b = document.createElement('button'); b.className = 'lvBtn' + (i>=6?' hard':''); b.innerHTML = '<b>'+(i+1)+'</b><span>'+L.name.replace(/^(Il |La |Le )/,'')+'</span>'; b.onclick = ()=>start(i); $('lvGrid').appendChild(b); });
+LEVELS.forEach((L,i)=>{ const b = document.createElement('button'); b.className = 'lvBtn' + (i>=6?' hard':''); b.innerHTML = '<b>'+(i+1)+'</b><span>'+L.name+'</span>'; b.onclick = ()=>start(i); $('lvGrid').appendChild(b); });
 $('victoryBtn').onclick = showCredits; $('creditsBtn').onclick = ()=>start(0);
 $('pauseBtn').onclick = togglePause; $('resumeBtn').onclick = togglePause;
 function toMenu(){

@@ -1,5 +1,5 @@
-# Fuga dalle Rovine
+# Fuga Dalle Rovine
 
-Endless runner 3D (Three.js) — Sviluppato da RUSTENGINE.
+3D endless runner (Three.js) — Developed by RUSTENGINE.
 
-Gioca: https://marcocaretti1988-dev.github.io/fugadallerovine/
+Play: https://marcocaretti1988-dev.github.io/Fugadallerovine/
